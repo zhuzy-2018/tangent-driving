@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flash3D V48 Showcase</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
+    body { margin:0; background:#101114; color:#f2f2f2; }
+    main { max-width:1280px; margin:0 auto; padding:24px 20px 56px; }
+    h1 { font-size:28px; margin:0 0 8px; }
+    h2 { margin-top:34px; font-size:20px; }
+    h3 { font-size:16px; margin:22px 0 10px; color:#e8ebf2; }
+    p { color:#b9bdc6; line-height:1.5; }
+    code { color:#f7d774; }
+    .note { color:#f1c76a; }
+    .toolbar { position:sticky; top:10px; z-index:30; display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:16px 0 18px; padding:10px 12px; border:1px solid rgba(255,255,255,.14); border-radius:10px; background:rgba(24,26,32,.72); backdrop-filter:blur(14px); box-shadow:0 8px 30px rgba(0,0,0,.28); }
+    button { background:#e9edf5; color:#111; border:0; border-radius:6px; padding:7px 12px; cursor:pointer; }
+    .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); }
+    .card { background:#181a20; border:1px solid #2a2d36; border-radius:8px; padding:14px; }
+    .hero-card { grid-column:1 / -1; }
+    .compare { position:relative; overflow:hidden; border-radius:6px; background:#000; aspect-ratio:3 / 1; }
+    .compare img, .compare video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .compare .top { clip-path:inset(0 50% 0 0); }
+    .compare.loading:before { content:'Waiting for image frames...'; position:absolute; inset:0; z-index:6; display:grid; place-items:center; color:#f2f2f2; font:13px ui-monospace,SFMono-Regular,Menlo,monospace; background:rgba(0,0,0,.58); pointer-events:none; }
+    .handle { position:absolute; top:0; bottom:0; left:50%; width:2px; background:#fff; z-index:4; }
+    .handle:after { content:''; position:absolute; top:50%; left:50%; width:28px; height:28px; transform:translate(-50%,-50%); border-radius:50%; background:#fff; box-shadow:0 2px 10px #0008; }
+    input.split { position:absolute; inset:0; opacity:0; cursor:ew-resize; z-index:5; width:100%; height:100%; }
+    input.frame { width:min(680px,100%); }
+    .labels { display:flex; justify-content:space-between; gap:12px; font-size:12px; color:#d8dbe2; margin-top:8px; }
+    .metrics { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:#cbd1dc; white-space:pre-wrap; }
+    .section { margin-top:34px; padding-top:10px; border-top:1px solid #2a2d36; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Flash3D V48 Showcase</h1>
+  <p class="note">V48 adds virtual feature consistency on top of the view-dependent Gaussian feature experiment. SF150 result: V48 28.031/0.834/0.152; V42 28.334/0.839/0.150. Lower LPIPS is better.</p>
+  <p>Official six-view panels use the exact evaluation render output. Rotating-view panels use virtual camera poses between adjacent T1 cameras and are exported as synchronized JPG frame sequences, avoiding browser MP4 autoplay/codec black-frame issues. V48 was rendered with full point density (<code>point_stride=1</code>).</p>
+  <div class="toolbar"><button id="playPause">Pause</button><span id="frameText"></span><input id="frameSlider" class="frame" type="range" min="0" max="35" value="0" /></div>
+
+  <section class="section">
+    <h2>12a42a64274a4453b166d804b625d61f</h2>
+    <p class="metrics">V48 37.22/0.979/0.033 | V42 37.09/0.978/0.036 | d(V48-V42) +0.13/+0.001/-0.003</p>
+    <h3>A. Official six-view render</h3>
+    <div class="grid">
+
+      <div class="card hero-card">
+        <div class="compare frame-compare" data-top="frames/12a42a64274a4453b166d804b625d61f/v48_full" data-bottom="frames/12a42a64274a4453b166d804b625d61f/v42_full">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current</span><span>RIGHT: V42 best</span></div>
+      </div>
+      <div class="card hero-card">
+        <div class="compare frame-compare" data-top="frames/12a42a64274a4453b166d804b625d61f/v48_full" data-bottom="frames/12a42a64274a4453b166d804b625d61f/drivingforward">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current</span><span>RIGHT: DrivingForward</span></div>
+      </div>
+      <div class="card">
+        <div class="compare frame-compare" data-top="frames/12a42a64274a4453b166d804b625d61f/v48_full" data-bottom="frames/12a42a64274a4453b166d804b625d61f/v48_offset_off">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current</span><span>RIGHT: V48 offset off</span></div>
+      </div>
+      <div class="card">
+        <div class="compare frame-compare" data-top="frames/12a42a64274a4453b166d804b625d61f/v48_full" data-bottom="frames/12a42a64274a4453b166d804b625d61f/v48_g0_only">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current</span><span>RIGHT: V48 G0 only</span></div>
+      </div>
+    </div>
+    <h3>B. Rotating virtual-camera diagnostic</h3>
+    <div class="grid">
+
+      <div class="card hero-card">
+        <div class="compare frame-compare" data-top="rot_frames/12a42a64274a4453b166d804b625d61f/v48_interp" data-bottom="rot_frames/12a42a64274a4453b166d804b625d61f/v42_interp">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current rotation</span><span>RIGHT: V42 best rotation</span></div>
+      </div>
+      <div class="card hero-card">
+        <div class="compare frame-compare" data-top="rot_frames/12a42a64274a4453b166d804b625d61f/v48_interp" data-bottom="rot_frames/12a42a64274a4453b166d804b625d61f/df_interp">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current rotation</span><span>RIGHT: DrivingForward rotation</span></div>
+      </div>
+      <div class="card">
+        <div class="compare frame-compare" data-top="rot_frames/12a42a64274a4453b166d804b625d61f/v48_interp" data-bottom="rot_frames/12a42a64274a4453b166d804b625d61f/v48_offset_off_interp">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current rotation</span><span>RIGHT: V48 offset off rotation</span></div>
+      </div>
+      <div class="card">
+        <div class="compare frame-compare" data-top="rot_frames/12a42a64274a4453b166d804b625d61f/v48_interp" data-bottom="rot_frames/12a42a64274a4453b166d804b625d61f/v48_g0_only_interp">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current rotation</span><span>RIGHT: V48 G0 only rotation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>3b86f8218554493f928b39824655872a</h2>
+    <p class="metrics">V48 34.76/0.969/0.040 | V42 35.04/0.969/0.045 | d(V48-V42) -0.28/-0.000/-0.004</p>
+    <h3>A. Official six-view render</h3>
+    <div class="grid">
+
+      <div class="card hero-card">
+        <div class="compare frame-compare" data-top="frames/3b86f8218554493f928b39824655872a/v48_full" data-bottom="frames/3b86f8218554493f928b39824655872a/v42_full">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current</span><span>RIGHT: V42 best</span></div>
+      </div>
+      <div class="card hero-card">
+        <div class="compare frame-compare" data-top="frames/3b86f8218554493f928b39824655872a/v48_full" data-bottom="frames/3b86f8218554493f928b39824655872a/drivingforward">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current</span><span>RIGHT: DrivingForward</span></div>
+      </div>
+      <div class="card">
+        <div class="compare frame-compare" data-top="frames/3b86f8218554493f928b39824655872a/v48_full" data-bottom="frames/3b86f8218554493f928b39824655872a/v48_offset_off">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current</span><span>RIGHT: V48 offset off</span></div>
+      </div>
+      <div class="card">
+        <div class="compare frame-compare" data-top="frames/3b86f8218554493f928b39824655872a/v48_full" data-bottom="frames/3b86f8218554493f928b39824655872a/v48_g0_only">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current</span><span>RIGHT: V48 G0 only</span></div>
+      </div>
+    </div>
+    <h3>B. Rotating virtual-camera diagnostic</h3>
+    <div class="grid">
+
+      <div class="card hero-card">
+        <div class="compare frame-compare" data-top="rot_frames/3b86f8218554493f928b39824655872a/v48_interp" data-bottom="rot_frames/3b86f8218554493f928b39824655872a/v42_interp">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current rotation</span><span>RIGHT: V42 best rotation</span></div>
+      </div>
+      <div class="card hero-card">
+        <div class="compare frame-compare" data-top="rot_frames/3b86f8218554493f928b39824655872a/v48_interp" data-bottom="rot_frames/3b86f8218554493f928b39824655872a/df_interp">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current rotation</span><span>RIGHT: DrivingForward rotation</span></div>
+      </div>
+      <div class="card">
+        <div class="compare frame-compare" data-top="rot_frames/3b86f8218554493f928b39824655872a/v48_interp" data-bottom="rot_frames/3b86f8218554493f928b39824655872a/v48_offset_off_interp">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current rotation</span><span>RIGHT: V48 offset off rotation</span></div>
+      </div>
+      <div class="card">
+        <div class="compare frame-compare" data-top="rot_frames/3b86f8218554493f928b39824655872a/v48_interp" data-bottom="rot_frames/3b86f8218554493f928b39824655872a/v48_g0_only_interp">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current rotation</span><span>RIGHT: V48 G0 only rotation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>a4782f7ade234010b5b50553403f6e79</h2>
+    <p class="metrics">V48 37.26/0.975/0.038 | V42 36.96/0.974/0.043 | d(V48-V42) +0.30/+0.001/-0.005</p>
+    <h3>A. Official six-view render</h3>
+    <div class="grid">
+
+      <div class="card hero-card">
+        <div class="compare frame-compare" data-top="frames/a4782f7ade234010b5b50553403f6e79/v48_full" data-bottom="frames/a4782f7ade234010b5b50553403f6e79/v42_full">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current</span><span>RIGHT: V42 best</span></div>
+      </div>
+      <div class="card hero-card">
+        <div class="compare frame-compare" data-top="frames/a4782f7ade234010b5b50553403f6e79/v48_full" data-bottom="frames/a4782f7ade234010b5b50553403f6e79/drivingforward">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current</span><span>RIGHT: DrivingForward</span></div>
+      </div>
+      <div class="card">
+        <div class="compare frame-compare" data-top="frames/a4782f7ade234010b5b50553403f6e79/v48_full" data-bottom="frames/a4782f7ade234010b5b50553403f6e79/v48_offset_off">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current</span><span>RIGHT: V48 offset off</span></div>
+      </div>
+      <div class="card">
+        <div class="compare frame-compare" data-top="frames/a4782f7ade234010b5b50553403f6e79/v48_full" data-bottom="frames/a4782f7ade234010b5b50553403f6e79/v48_g0_only">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current</span><span>RIGHT: V48 G0 only</span></div>
+      </div>
+    </div>
+    <h3>B. Rotating virtual-camera diagnostic</h3>
+    <div class="grid">
+
+      <div class="card hero-card">
+        <div class="compare frame-compare" data-top="rot_frames/a4782f7ade234010b5b50553403f6e79/v48_interp" data-bottom="rot_frames/a4782f7ade234010b5b50553403f6e79/v42_interp">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current rotation</span><span>RIGHT: V42 best rotation</span></div>
+      </div>
+      <div class="card hero-card">
+        <div class="compare frame-compare" data-top="rot_frames/a4782f7ade234010b5b50553403f6e79/v48_interp" data-bottom="rot_frames/a4782f7ade234010b5b50553403f6e79/df_interp">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current rotation</span><span>RIGHT: DrivingForward rotation</span></div>
+      </div>
+      <div class="card">
+        <div class="compare frame-compare" data-top="rot_frames/a4782f7ade234010b5b50553403f6e79/v48_interp" data-bottom="rot_frames/a4782f7ade234010b5b50553403f6e79/v48_offset_off_interp">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current rotation</span><span>RIGHT: V48 offset off rotation</span></div>
+      </div>
+      <div class="card">
+        <div class="compare frame-compare" data-top="rot_frames/a4782f7ade234010b5b50553403f6e79/v48_interp" data-bottom="rot_frames/a4782f7ade234010b5b50553403f6e79/v48_g0_only_interp">
+          <img class="bottom" /><img class="top" />
+          <div class="handle"></div><input class="split" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="labels"><span>LEFT: V48 current rotation</span><span>RIGHT: V48 G0 only rotation</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script>
+const frameCount = 36;
+const frameMs = 130;
+let frame = 0;
+let playing = true;
+const frameSlider = document.getElementById('frameSlider');
+const frameText = document.getElementById('frameText');
+const playPause = document.getElementById('playPause');
+const cams = ['FRONT', 'FRONT_R', 'BACK_R', 'BACK', 'BACK_L', 'FRONT_L'];
+function framePath(dir, idx) { return dir + '/' + String(idx).padStart(4, '0') + '.jpg'; }
+function cameraName(idx) { return cams[Math.floor(idx / 6)]; }
+function updateImages() {
+  document.querySelectorAll('.frame-compare').forEach(box => {
+    const top = box.querySelector('img.top');
+    const bottom = box.querySelector('img.bottom');
+    const topSrc = framePath(box.dataset.top, frame);
+    const bottomSrc = framePath(box.dataset.bottom, frame);
+    const loadSeq = String((Number(box.dataset.loadSeq) || 0) + 1);
+    box.dataset.loadSeq = loadSeq;
+    clearTimeout(box._loadingTimer);
+    box.classList.remove('loading');
+    box._loadingTimer = setTimeout(() => {
+      if (box.dataset.loadSeq === loadSeq) box.classList.add('loading');
+    }, 350);
+    let pending = 2;
+    const done = () => {
+      if (box.dataset.loadSeq !== loadSeq) return;
+      pending -= 1;
+      if (pending <= 0) {
+        clearTimeout(box._loadingTimer);
+        box.classList.remove('loading');
+      }
+    };
+    top.onload = top.onerror = done;
+    bottom.onload = bottom.onerror = done;
+    top.src = topSrc;
+    bottom.src = bottomSrc;
+    if (top.complete && top.currentSrc.endsWith(topSrc)) done();
+    if (bottom.complete && bottom.currentSrc.endsWith(bottomSrc)) done();
+  });
+  frameSlider.value = frame;
+  frameText.textContent = 'Six-view frame ' + (frame + 1) + ' / ' + frameCount + ' · ' + cameraName(frame);
+}
+document.querySelectorAll('.compare').forEach(box => {
+  const slider = box.querySelector('input.split');
+  const top = box.querySelector('.top');
+  const handle = box.querySelector('.handle');
+  const updateSplit = () => {
+    const v = slider.value;
+    top.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)';
+    handle.style.left = v + '%';
+  };
+  slider.addEventListener('input', updateSplit);
+  updateSplit();
+});
+frameSlider.addEventListener('input', () => {
+  frame = Number(frameSlider.value);
+  playing = false;
+  playPause.textContent = 'Play';
+  updateImages();
+});
+playPause.addEventListener('click', () => {
+  playing = !playing;
+  playPause.textContent = playing ? 'Pause' : 'Play';
+});
+setInterval(() => {
+  if (!playing) return;
+  frame = (frame + 1) % frameCount;
+  updateImages();
+}, frameMs);
+updateImages();
+</script>
+</body>
+</html>

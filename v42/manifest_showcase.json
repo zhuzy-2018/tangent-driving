@@ -1,0 +1,18 @@
+{
+  "frame_count": 36,
+  "interp_frame_count": 36,
+  "samples": [
+    {
+      "sample_token": "12a42a64274a4453b166d804b625d61f",
+      "metric_text": "V42 37.09/0.978/0.036 | DF 25.99/0.904/0.146 | dPSNR +11.10, dSSIM +0.074, dLPIPS +0.110"
+    },
+    {
+      "sample_token": "3b86f8218554493f928b39824655872a",
+      "metric_text": "V42 35.04/0.969/0.045 | DF 23.83/0.851/0.177 | dPSNR +11.22, dSSIM +0.118, dLPIPS +0.132"
+    },
+    {
+      "sample_token": "a4782f7ade234010b5b50553403f6e79",
+      "metric_text": "V42 36.96/0.974/0.043 | DF 22.86/0.868/0.172 | dPSNR +14.10, dSSIM +0.106, dLPIPS +0.130"
+    }
+  ]
+}
